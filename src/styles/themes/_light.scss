@@ -1,0 +1,12 @@
+@use "../abstracts" as *;
+
+:root {
+  color-scheme: light;
+
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  --color-accent-soft: #{mix-color("background", "accent", 12%)};
+  --shadow-card: 0 #{rem(8px)} #{rem(24px)} #{alpha("text", 0.08)};
+}

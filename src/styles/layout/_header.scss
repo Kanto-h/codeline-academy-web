@@ -1,6 +1,94 @@
-// _header.scss
-@use "../abstracts/mixins" as *;
+@use "sass:map";
+@use "../abstracts" as *;
 
-.u-header { border-bottom: 1px solid rgba(255,255,255,.1); }
-.u-nav { @include container(); @include flex-center(16px); justify-content: space-between; padding-block: 12px; }
-.u-menu { @include flex-center(12px); list-style: none; margin: 0; padding: 0; }
+.header {
+  position: sticky;
+  top: 0;
+  z-index: z("header");
+  @include flex(row, flex-start, center, space(4));
+  @include container;
+  max-width: none;
+  min-height: rem(map.get($header-height, "mobile"));
+  background-color: clr("background");
+  border-bottom: 1px solid clr("surface");
+
+  @include respond("desktop") {
+    min-height: rem(map.get($header-height, "desktop"));
+    gap: space(6);
+  }
+
+  &__logo {
+    @include typography("logo");
+    color: clr("text");
+    margin-right: auto;
+  }
+
+  &__lang {
+    order: 1;
+
+    @include respond("tablet") {
+      order: 2;
+    }
+  }
+
+  &__menu {
+    order: 2;
+    @include flex(column, center, center, rem(5px));
+    width: rem(40px);
+    height: rem(40px);
+    padding: 0;
+    border: 0;
+    border-radius: rem($radius-sm);
+    background: none;
+
+    @include respond("tablet") {
+      display: none;
+    }
+  }
+
+  &__menu-line {
+    display: block;
+    width: rem(22px);
+    height: 2px;
+    border-radius: 1px;
+    background-color: clr("text");
+    @include transition(transform, opacity);
+  }
+
+  &__nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: z("menu");
+    padding: space(4);
+    background-color: clr("background");
+    border-bottom: 1px solid clr("surface");
+
+    @include respond("tablet") {
+      display: block;
+      position: static;
+      order: 1;
+      padding: 0;
+      border: 0;
+    }
+  }
+
+  &--menu-open &__nav {
+    display: block;
+    @include animate(slide-down, $duration-base);
+  }
+
+  &--menu-open &__menu-line:nth-child(1) {
+    transform: translateY(rem(7px)) rotate(45deg);
+  }
+
+  &--menu-open &__menu-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  &--menu-open &__menu-line:nth-child(3) {
+    transform: translateY(rem(-7px)) rotate(-45deg);
+  }
+}

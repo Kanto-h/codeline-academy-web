@@ -1,0 +1,52 @@
+@use "../abstracts" as *;
+
+.course-card {
+  @include flex(column);
+  @include animate(slide-up);
+
+  &__media {
+    overflow: hidden;
+    border-radius: rem($radius-md) rem($radius-md) 0 0;
+  }
+
+  &__media-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    @include transition(transform);
+  }
+
+  &__body {
+    flex: 1;
+    @include flex(column, flex-start, flex-start, space(2));
+    @include card-surface;
+    border-radius: 0 0 rem($radius-md) rem($radius-md);
+    @include transition(box-shadow);
+  }
+
+  &:hover &__media-img {
+    transform: scale(1.04);
+  }
+
+  &:hover &__body {
+    box-shadow: var(--shadow-card);
+  }
+
+  &__category {
+    @include typography("caption");
+    color: clr("accent");
+  }
+
+  &__meta {
+    @include typography("caption");
+    color: clr("text-muted");
+  }
+
+  &__price {
+    @include typography("body-bold");
+  }
+
+  .button {
+    margin-top: auto;
+  }
+}

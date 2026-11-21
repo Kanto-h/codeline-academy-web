@@ -1,0 +1,32 @@
+@use "../abstracts" as *;
+
+.input {
+  @include control;
+  width: 100%;
+  @include transition(border-color, box-shadow);
+
+  &::placeholder {
+    color: clr("text-muted");
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: clr("text");
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: clr("accent");
+    box-shadow: 0 0 0 3px css-color-mix("background", "accent", 25%);
+  }
+}
+
+select.input {
+  padding-right: space(6);
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, token("text-muted") 50%),
+    linear-gradient(135deg, token("text-muted") 50%, transparent 50%);
+  background-position: calc(100% - #{rem(18px)}) 50%, calc(100% - #{rem(13px)}) 50%;
+  background-size: rem(5px) rem(5px);
+  background-repeat: no-repeat;
+}

@@ -1,6 +1,50 @@
-// _functions.scss
 @use "sass:math";
+@use "sass:map";
+@use "sass:color";
+@use "variables" as *;
 
-@function rem($px, $base: 16) {
+@function rem($px, $base: $font-size-base) {
   @return math.div($px, $base) * 1rem;
+}
+
+@function space($key) {
+  @if not map.has-key($spacing, "#{$key}") {
+    @error "Unknown spacing key: #{$key}";
+  }
+  @return rem(map.get($spacing, "#{$key}"));
+}
+
+@function token($name) {
+  @if not map.has-key($colors, $name) {
+    @error "Unknown color: #{$name}";
+  }
+  @return map.get($colors, $name);
+}
+
+@function clr($name) {
+  @return var(--color-#{$name}, token($name));
+}
+
+@function mix-color($base, $with, $weight: 50%) {
+  @return color.mix(token($with), token($base), $weight);
+}
+
+@function css-color-mix($base, $with, $percent: 50%) {
+  @return color-mix(in srgb, clr($with) $percent, clr($base));
+}
+
+@function alpha($name, $opacity) {
+  @return color.change(token($name), $alpha: $opacity);
+}
+
+@function bp($name) {
+  @return map.get($breakpoints, $name);
+}
+
+@function z($layer) {
+  @return map.get($z-layers, $layer);
+}
+
+@function weight($name) {
+  @return map.get($font-weights, $name);
 }

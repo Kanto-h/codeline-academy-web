@@ -1,0 +1,48 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+$spacing-props: (
+  "mt": margin-top,
+  "mb": margin-bottom,
+  "pt": padding-top,
+  "pb": padding-bottom
+);
+
+@each $abbr, $prop in $spacing-props {
+  @each $key, $value in $spacing {
+    .u-#{$abbr}-#{$key} {
+      #{$prop}: space($key) !important;
+    }
+  }
+}
+
+.visually-hidden,
+.u-sr-only {
+  @include visually-hidden;
+}
+
+.u-hidden {
+  display: none !important;
+}
+
+.u-hidden-mobile {
+  @include respond-below("tablet") {
+    display: none !important;
+  }
+}
+
+.u-hidden-tablet-up {
+  @include respond("tablet") {
+    display: none !important;
+  }
+}
+
+.u-hidden-desktop {
+  @include respond("desktop") {
+    display: none !important;
+  }
+}
+
+.u-print-only {
+  display: none !important;
+}

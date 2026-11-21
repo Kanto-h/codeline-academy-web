@@ -113,3 +113,24 @@ Prompts.md
 - Shared parts are EJS partials in `src/partials/`, data in `src/data/site.js`. A small Vite plugin (`tools/vite-plugin-ejs.js`) renders them at build time.
 - Build: `npm install && npm run build:vite`, output in `dist/` (relative paths, works from any folder).
 - Preview is published with GitHub Pages (`.github/workflows/pages.yml`).
+
+
+## Lab 3 (SCSS, responsive, 7-1)
+Styles live in `src/styles/` and are compiled by Vite from `main.scss` (linked in `src/partials/head.ejs`).
+
+| Folder | What is inside |
+|---|---|
+| `abstracts/` | `_variables.scss` (colors, type scale, spacing, breakpoints, grid), `_functions.scss` (`rem()`, `space()`, `clr()`, `mix-color()`, `css-color-mix()`, `alpha()`, `z()`), `_mixins.scss` (`respond`, `flex`, `grid`, `container`, `typography`, `make-row`, `make-col`, `card-surface`, `focus-ring`, `transition`, `animate`). Abstracts output no CSS. |
+| `vendors/` | `_normalize.scss`, a small normalize layer. |
+| `themes/` | `_light.scss`: design tokens as CSS custom properties (`--color-*`). |
+| `base/` | reset, typography, base element styles, `@keyframes` (appear, fade, slide), utility classes (`u-mt-*`, `u-mb-*`, `u-pt-*`, `u-pb-*`, `u-hidden-*`, `u-anim-*`, `u-delay-*`), print styles. |
+| `layout/` | header (with mobile menu), main, footer, custom grid classes (`grid-container`, `row`, `col-*`, `col-tablet-*`, `col-desktop-*`). |
+| `components/` | BEM blocks: `button`, `input`, `nav`, `lang`, `hero`, `section`, `cards`, `course-card`, `chips`/`chip`, `filters`, `facts`, `program`, `form`, `skip-link`. |
+| `pages/` | page-level layout, scoped by body modifiers `page--home`, `page--courses`, `page--course-details`, `page--enrollment`. |
+
+Breakpoints (mobile first): base 360-390px, `tablet` from 768px, `desktop` from 1280px.
+Course cards use the custom grid mixins (`make-row-responsive` + `make-col`) with gutters 16/24/24px: 1 column on mobile, 2 on tablet, 3 on desktop.
+Images are responsive `<picture>` elements with webp `srcset` and a jpg fallback.
+Animations respect `prefers-reduced-motion`.
+
+Small JS in `src/js/`: `menu.js` (mobile menu, `MobileMenu` class) and `i18n.js` (EN/UK switch via `data-i18n`).

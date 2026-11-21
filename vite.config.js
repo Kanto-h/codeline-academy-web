@@ -10,6 +10,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   base: "./",
   plugins: [ejsPlugin({ ...site, ...i18n })],
+  css: { preprocessorOptions: { scss: { api: "modern-compiler" } } },
   server: { port: 5173, open: true },
   preview: { port: 4173 },
   root: ".",

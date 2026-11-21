@@ -1,0 +1,30 @@
+@use "../abstracts" as *;
+
+.hero {
+  @include flex(column, flex-start, flex-start, space(4));
+  @include animate(fade);
+
+  &__content {
+    @include flex(column, flex-start, flex-start, space(4));
+  }
+
+  &__category {
+    @include typography("caption");
+    color: clr("accent");
+  }
+
+  &__text {
+    color: clr("text-muted");
+    max-width: rem(640px);
+  }
+
+  &__media {
+    width: 100%;
+    @include animate(appear, $duration-slow, 120ms);
+  }
+
+  &__media-img {
+    width: 100%;
+    border-radius: rem($radius-md);
+  }
+}

@@ -1,0 +1,23 @@
+@use "../abstracts" as *;
+
+html {
+  scroll-behavior: smooth;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  min-height: 100vh;
+  @include flex(column);
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+::selection {
+  background-color: clr("accent");
+  color: clr("background");
+}

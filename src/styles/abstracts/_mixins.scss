@@ -1,21 +1,155 @@
-// _mixins.scss
-@mixin container($max: 1200px) {
-  width: 100%;
-  max-width: $max;
-  margin-inline: auto;
-  padding-inline: 16px;
+@use "sass:map";
+@use "sass:math";
+@use "variables" as *;
+@use "functions" as *;
+
+@mixin respond($name) {
+  @media (min-width: bp($name)) {
+    @content;
+  }
 }
 
-@mixin flex-center($gap: 8px) {
+@mixin respond-below($name) {
+  @media (max-width: bp($name) - 0.02px) {
+    @content;
+  }
+}
+
+@mixin flex($direction: row, $justify: flex-start, $align: stretch, $gap: 0, $wrap: nowrap) {
   display: flex;
-  align-items: center;
+  flex-direction: $direction;
+  flex-wrap: $wrap;
+  justify-content: $justify;
+  align-items: $align;
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+
+@mixin grid($columns: 1, $gap: space(4)) {
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
   gap: $gap;
 }
 
-@mixin respond($breakpoint) {
-  @if $breakpoint == md {
-    @media (min-width: 768px) { @content; }
-  } @else if $breakpoint == lg {
-    @media (min-width: 1280px) { @content; }
+@mixin container($max: $container-max) {
+  width: 100%;
+  max-width: $max + 2 * map.get($container-padding, "desktop");
+  margin-inline: auto;
+  padding-inline: rem(map.get($container-padding, "mobile"));
+
+  @include respond("tablet") {
+    padding-inline: rem(map.get($container-padding, "tablet"));
   }
+
+  @include respond("desktop") {
+    padding-inline: rem(map.get($container-padding, "desktop"));
+  }
+}
+
+@mixin typography($style) {
+  $t: map.get($type-scale, $style);
+  @if not $t {
+    @error "Unknown text style: #{$style}";
+  }
+  font-size: rem(map.get($t, size));
+  line-height: rem(map.get($t, line));
+  font-weight: weight(map.get($t, weight));
+
+  @if map.has-key($t, desktop-size) {
+    @include respond("desktop") {
+      font-size: rem(map.get($t, desktop-size));
+      line-height: rem(map.get($t, desktop-line));
+    }
+  }
+}
+
+@mixin make-row($gutter: map.get($grid-gutters, "mobile")) {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: math.div(-$gutter, 2);
+  row-gap: $gutter;
+
+  > * {
+    padding-inline: math.div($gutter, 2);
+  }
+}
+
+@mixin make-row-responsive {
+  @include make-row(map.get($grid-gutters, "mobile"));
+
+  @each $name, $value in $breakpoints {
+    @include respond($name) {
+      $gutter: map.get($grid-gutters, $name);
+      margin-inline: math.div(-$gutter, 2);
+      row-gap: $gutter;
+
+      > * {
+        padding-inline: math.div($gutter, 2);
+      }
+    }
+  }
+}
+
+@mixin make-col($span, $columns: $grid-columns) {
+  flex: 0 0 auto;
+  width: math.percentage(math.div($span, $columns));
+}
+
+@mixin card-surface($padding: space(5)) {
+  background-color: clr("surface");
+  border-radius: rem($radius-md);
+  padding: $padding;
+}
+
+@mixin focus-ring {
+  outline: 3px solid css-color-mix("background", "accent", 60%);
+  outline-offset: 2px;
+}
+
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin reset-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@mixin transition($properties...) {
+  transition-property: $properties;
+  transition-duration: $duration-base;
+  transition-timing-function: $easing;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@mixin animate($name, $duration: $duration-slow, $delay: 0ms) {
+  animation: $name $duration $easing $delay both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@mixin control {
+  @include typography("body");
+  height: rem($control-height);
+  padding-inline: space(3);
+  border: 1px solid clr("text-muted");
+  border-radius: rem($radius-sm);
+  background-color: clr("background");
+  color: clr("text");
+  font-family: inherit;
 }

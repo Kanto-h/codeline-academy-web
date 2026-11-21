@@ -1,0 +1,30 @@
+@use "../abstracts" as *;
+
+.lang {
+  @include flex(row, flex-start, center, space(1));
+  padding: rem(2px);
+  border-radius: rem($radius-sm);
+  background-color: clr("surface");
+
+  &__button {
+    @include typography("label");
+    min-width: rem(36px);
+    height: rem(32px);
+    padding-inline: space(2);
+    border: 0;
+    border-radius: rem($radius-sm - 2px);
+    background: none;
+    color: clr("text-muted");
+    @include transition(background-color, color);
+
+    &:hover {
+      color: clr("text");
+    }
+
+    &[aria-pressed="true"] {
+      background-color: clr("background");
+      color: clr("accent");
+      box-shadow: var(--shadow-card);
+    }
+  }
+}

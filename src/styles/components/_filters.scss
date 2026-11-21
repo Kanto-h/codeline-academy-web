@@ -1,0 +1,9 @@
+@use "../abstracts" as *;
+
+.filters {
+  @include flex(column, flex-start, stretch, space(4));
+
+  &__search {
+    position: relative;
+  }
+}

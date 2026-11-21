@@ -16,7 +16,9 @@ Keep short weekly notes:
 - Shared parts are EJS partials: header, footer, button, course card, picture.
 
 ## Week 3
--
+- Lab 3: styled all pages with SCSS (7-1 architecture, BEM), mixins and functions, 3 breakpoints.
+- Added utility classes, print styles, CSS animations and a custom grid mixin with gutters.
+- Problem: Vite printed the Sass legacy API warning; fixed with `api: "modern-compiler"` in vite.config.js.
 
 ## Week 4
 -

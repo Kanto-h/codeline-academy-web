@@ -1,6 +1,21 @@
-// _typography.scss
-@use "../abstracts/functions" as *;
+@use "../abstracts" as *;
 
-h1 { font-size: rem(32); }
-h2 { font-size: rem(24); }
-p  { font-size: rem(16); line-height: 1.6; }
+body {
+  @include typography("body");
+  font-family: $font-family;
+  color: clr("text");
+  background-color: clr("background");
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  @include typography("h1");
+}
+
+h2 {
+  @include typography("h2");
+}
+
+h3 {
+  @include typography("h3");
+}

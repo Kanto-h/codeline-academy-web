@@ -1,14 +1,84 @@
-// _variables.scss
-$u-space-1: 4px;
-$u-space-2: 8px;
-$u-space-3: 12px;
-$u-space-4: 16px;
-$u-space-5: 24px;
+$colors: (
+  "background": #ffffff,
+  "surface": #f4f6fa,
+  "text": #0b2545,
+  "text-muted": #566274,
+  "accent": #1d4ed8,
+  "accent-hover": #1e40af
+);
 
-$u-font-base: 16px;
-$u-font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+$font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-size-base: 16px;
 
-$u-color-bg: #0f172a;
-$u-color-text: #e2e8f0;
-$u-color-accent: #38bdf8;
-$u-color-muted: #94a3b8;
+$font-weights: (
+  "regular": 400,
+  "semibold": 600,
+  "bold": 700
+);
+
+$type-scale: (
+  "h1": (size: 32px, line: 40px, weight: "bold", desktop-size: 40px, desktop-line: 48px),
+  "h2": (size: 24px, line: 32px, weight: "bold", desktop-size: 28px, desktop-line: 36px),
+  "h3": (size: 20px, line: 28px, weight: "semibold"),
+  "body": (size: 16px, line: 24px, weight: "regular"),
+  "body-bold": (size: 16px, line: 24px, weight: "bold"),
+  "button": (size: 16px, line: 24px, weight: "semibold"),
+  "label": (size: 14px, line: 20px, weight: "semibold"),
+  "caption": (size: 14px, line: 20px, weight: "regular"),
+  "logo": (size: 20px, line: 28px, weight: "bold")
+);
+
+$spacing: (
+  "0": 0,
+  "1": 4px,
+  "2": 8px,
+  "3": 12px,
+  "4": 16px,
+  "5": 24px,
+  "6": 32px,
+  "7": 48px,
+  "8": 64px
+);
+
+$breakpoints: (
+  "tablet": 768px,
+  "desktop": 1280px
+);
+
+$container-max: 1120px;
+
+$container-padding: (
+  "mobile": 16px,
+  "tablet": 32px,
+  "desktop": 80px
+);
+
+$grid-columns: 12;
+
+$grid-gutters: (
+  "mobile": 16px,
+  "tablet": 24px,
+  "desktop": 24px
+);
+
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-pill: 999px;
+
+$control-height: 44px;
+$header-height: (
+  "mobile": 60px,
+  "desktop": 72px
+);
+
+$z-layers: (
+  "base": 1,
+  "header": 100,
+  "menu": 200,
+  "skip-link": 1000
+);
+
+$duration-fast: 150ms;
+$duration-base: 250ms;
+$duration-slow: 500ms;
+$easing: cubic-bezier(0.2, 0, 0, 1);

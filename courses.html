@@ -3,7 +3,7 @@
 <head>
 <%- include('src/partials/head', { title: 'Courses', description: 'All Codeline courses by category.' }) %>
 </head>
-<body>
+<body class="page page--courses">
 <%- include('src/partials/header', { active: 'courses' }) %>
 <main class="main" id="main">
   <section class="hero" aria-labelledby="page-title">
@@ -11,7 +11,7 @@
     <p class="hero__text" data-i18n="courses.text"><%= t('courses.text') %></p>
   </section>
 
-  <section class="filters" aria-label="<%= t('courses.filters') %>" data-i18n-aria-label="courses.filters">
+  <section class="filters u-anim-fade u-delay-1" aria-label="<%= t('courses.filters') %>" data-i18n-aria-label="courses.filters">
     <form class="filters__search" action="./courses.html" method="get" role="search">
       <label class="visually-hidden" for="search" data-i18n="courses.search"><%= t('courses.search') %></label>
       <input class="input" id="search" name="search" type="search" placeholder="<%= t('courses.searchPlaceholder') %>" data-i18n-placeholder="courses.searchPlaceholder">

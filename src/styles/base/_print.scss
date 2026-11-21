@@ -1,0 +1,48 @@
+@use "../abstracts" as *;
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+
+  .header__menu,
+  .header__lang,
+  .skip-link,
+  .filters,
+  .button,
+  .footer,
+  picture {
+    display: none !important;
+  }
+
+  .u-print-only {
+    display: block !important;
+  }
+
+  .nav__link[href]::after {
+    content: none;
+  }
+
+  main a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+  }
+
+  .course-card,
+  .facts__item,
+  .program {
+    border: 1px solid #000;
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

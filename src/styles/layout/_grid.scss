@@ -1,4 +1,26 @@
-// _grid.scss
-@use "../abstracts/mixins" as *;
+@use "sass:map";
+@use "../abstracts" as *;
 
-.container { @include container(); }
+.grid-container {
+  @include container;
+}
+
+.row {
+  @include make-row-responsive;
+}
+
+@for $i from 1 through $grid-columns {
+  .col-#{$i} {
+    @include make-col($i);
+  }
+}
+
+@each $name, $value in $breakpoints {
+  @include respond($name) {
+    @for $i from 1 through $grid-columns {
+      .col-#{$name}-#{$i} {
+        @include make-col($i);
+      }
+    }
+  }
+}

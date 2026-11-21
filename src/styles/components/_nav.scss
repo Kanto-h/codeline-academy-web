@@ -1,0 +1,31 @@
+@use "../abstracts" as *;
+
+.nav {
+  &__list {
+    @include reset-list;
+    @include flex(column, flex-start, stretch, space(1));
+
+    @include respond("tablet") {
+      flex-direction: row;
+      align-items: center;
+      gap: space(6);
+    }
+  }
+
+  &__link {
+    @include typography("caption");
+    display: block;
+    padding: space(2) 0;
+    color: clr("text-muted");
+    @include transition(color);
+
+    &:hover {
+      color: clr("text");
+    }
+
+    &--active {
+      color: clr("accent");
+      font-weight: weight("semibold");
+    }
+  }
+}

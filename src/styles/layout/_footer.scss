@@ -1,4 +1,19 @@
-// _footer.scss
-@use "../abstracts/mixins" as *;
+@use "../abstracts" as *;
 
-.u-footer { @include container(); padding: 24px 0; border-top: 1px solid rgba(255,255,255,.1); margin-top: 40px; }
+.footer {
+  @include container;
+  max-width: none;
+  @include flex(row, center, center);
+  min-height: rem(60px);
+  border-top: 1px solid clr("surface");
+
+  @include respond("desktop") {
+    min-height: rem(72px);
+  }
+
+  &__text {
+    @include typography("caption");
+    color: clr("text-muted");
+    text-align: center;
+  }
+}

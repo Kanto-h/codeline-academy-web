@@ -1,0 +1,23 @@
+@use "../abstracts" as *;
+
+.facts {
+  @include grid(2, space(4));
+
+  @include respond("desktop") {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  &__item {
+    @include card-surface(space(4));
+    @include flex(column, flex-start, flex-start, space(1));
+  }
+
+  &__label {
+    @include typography("caption");
+    color: clr("text-muted");
+  }
+
+  &__value {
+    @include typography("body-bold");
+  }
+}

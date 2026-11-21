@@ -1,0 +1,32 @@
+@use "../abstracts" as *;
+
+.program {
+  @include card-surface;
+  @include flex(column, flex-start, stretch, space(4));
+
+  &__title {
+    @include typography("h3");
+  }
+
+  &__table {
+    width: 100%;
+  }
+
+  &__row + &__row {
+    border-top: 1px solid alpha("text-muted", 0.15);
+  }
+
+  &__module {
+    @include typography("body");
+    padding-block: space(2);
+    text-align: left;
+  }
+
+  &__duration {
+    @include typography("caption");
+    padding-block: space(2);
+    color: clr("text-muted");
+    text-align: right;
+    white-space: nowrap;
+  }
+}

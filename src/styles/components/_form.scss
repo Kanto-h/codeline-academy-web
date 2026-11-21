@@ -1,0 +1,23 @@
+@use "../abstracts" as *;
+
+.form {
+  @include card-surface;
+  @include flex(column, flex-start, stretch, space(4));
+  width: 100%;
+  max-width: rem(560px);
+  @include animate(slide-up);
+
+  &__field {
+    @include flex(column, flex-start, stretch, space(2));
+  }
+
+  &__label {
+    @include typography("label");
+  }
+
+  .button {
+    @include respond-below("tablet") {
+      align-self: stretch;
+    }
+  }
+}

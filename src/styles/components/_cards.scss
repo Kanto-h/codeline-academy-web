@@ -1,0 +1,23 @@
+@use "../abstracts" as *;
+
+.cards {
+  @include make-row-responsive;
+
+  > * {
+    @include make-col(12);
+
+    @include respond("tablet") {
+      @include make-col(6);
+    }
+
+    @include respond("desktop") {
+      @include make-col(4);
+    }
+  }
+
+  @for $i from 1 through 6 {
+    > :nth-child(#{$i}) {
+      animation-delay: $i * 80ms;
+    }
+  }
+}

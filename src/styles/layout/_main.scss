@@ -1,0 +1,13 @@
+@use "../abstracts" as *;
+
+.main {
+  flex: 1;
+  @include container;
+  @include flex(column, flex-start, stretch, space(6));
+  padding-block: space(6);
+
+  @include respond("desktop") {
+    gap: space(7);
+    padding-block: space(8);
+  }
+}

@@ -1,0 +1,43 @@
+@use "../abstracts" as *;
+
+.button {
+  @include typography("button");
+  @include flex(row, center, center);
+  align-self: flex-start;
+  min-height: rem($control-height);
+  padding-inline: space(5) - space(1);
+  border: 1px solid transparent;
+  border-radius: rem($radius-sm);
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+  @include transition(background-color, color, border-color, transform);
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &--primary {
+    background-color: clr("accent");
+    color: clr("background");
+
+    &:hover {
+      background-color: clr("accent-hover");
+    }
+  }
+
+  &--secondary {
+    background-color: clr("background");
+    color: clr("accent");
+    border-color: clr("accent");
+
+    &:hover {
+      background-color: var(--color-accent-soft);
+    }
+  }
+
+  &--block {
+    align-self: stretch;
+    width: 100%;
+  }
+}

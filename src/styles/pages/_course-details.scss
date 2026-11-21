@@ -1,0 +1,22 @@
+@use "../abstracts" as *;
+
+.page--course-details {
+  .course {
+    @include flex(column, flex-start, stretch, space(6));
+
+    @include respond("desktop") {
+      gap: space(7);
+    }
+  }
+
+  .course__media {
+    max-width: rem(720px);
+  }
+
+  .course__media-img {
+    width: 100%;
+    border-radius: rem($radius-md);
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+}
