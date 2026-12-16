@@ -3,7 +3,7 @@
 <head>
 <%- include('src/partials/head', { title: 'Enrollment', description: 'Reserve a place in a Codeline course.' }) %>
 </head>
-<body class="page page--enrollment">
+<body class="page page--enrollment" data-page="enrollment">
 <%- include('src/partials/header', { active: 'enrollment' }) %>
 <main class="main" id="main">
   <section class="hero" aria-labelledby="page-title">
@@ -11,24 +11,51 @@
     <p class="hero__text" data-i18n="enroll.text"><%= t('enroll.text') %></p>
   </section>
 
-  <form class="form" action="./enrollment.html" method="post" aria-labelledby="page-title">
+  <form class="form" action="./enrollment.html" method="post" aria-labelledby="page-title" data-enroll-form>
     <div class="form__field">
-      <label class="form__label" for="full-name" data-i18n="enroll.name"><%= t('enroll.name') %></label>
-      <input class="input" id="full-name" name="fullName" type="text" placeholder="<%= t('enroll.namePlaceholder') %>" data-i18n-placeholder="enroll.namePlaceholder" autocomplete="name" required>
+      <label class="form__label" for="fullName" data-i18n="enroll.name"><%= t('enroll.name') %></label>
+      <input class="input" id="fullName" name="fullName" type="text" required minlength="2" maxlength="60" pattern="[\p{L}' \-]{2,60}" autocomplete="name" aria-describedby="fullName-error" placeholder="<%= t('enroll.namePlaceholder') %>" data-i18n-placeholder="enroll.namePlaceholder">
+      <p class="form__error" id="fullName-error" hidden></p>
     </div>
     <div class="form__field">
       <label class="form__label" for="email" data-i18n="enroll.email"><%= t('enroll.email') %></label>
-      <input class="input" id="email" name="email" type="email" placeholder="<%= t('enroll.emailPlaceholder') %>" data-i18n-placeholder="enroll.emailPlaceholder" autocomplete="email" required>
+      <input class="input" id="email" name="email" type="email" required maxlength="100" autocomplete="email" aria-describedby="email-error" placeholder="<%= t('enroll.emailPlaceholder') %>" data-i18n-placeholder="enroll.emailPlaceholder">
+      <p class="form__error" id="email-error" hidden></p>
+    </div>
+    <div class="form__row">
+      <div class="form__field">
+        <label class="form__label" for="phone" data-i18n="form.phone"><%= t('form.phone') %></label>
+        <input class="input" id="phone" name="phone" type="tel" maxlength="16" pattern="\+?[0-9 ]{7,15}" autocomplete="tel" aria-describedby="phone-error" placeholder="<%= t('form.phonePlaceholder') %>" data-i18n-placeholder="form.phonePlaceholder">
+        <p class="form__error" id="phone-error" hidden></p>
+      </div>
+      <div class="form__field">
+        <label class="form__label" for="age" data-i18n="form.age"><%= t('form.age') %></label>
+        <input class="input" id="age" name="age" type="number" required min="16" max="99" step="1" inputmode="numeric" aria-describedby="age-error">
+        <p class="form__error" id="age-error" hidden></p>
+      </div>
     </div>
     <div class="form__field">
       <label class="form__label" for="course" data-i18n="enroll.course"><%= t('enroll.course') %></label>
-      <select class="input" id="course" name="course" required>
-        <% courses.forEach(function (course) { %>
-        <option value="<%= course.title %>"<%- course.title === featured.title ? ' selected' : '' %>><%= course.title %></option>
-        <% }); %>
+      <select class="input" id="course" name="course" required aria-describedby="course-error">
+        <option value="" data-i18n="form.selectCourse"><%= t('form.selectCourse') %></option>
       </select>
+      <p class="form__error" id="course-error" hidden></p>
+    </div>
+    <div class="form__field">
+      <label class="form__label" for="message" data-i18n="form.message"><%= t('form.message') %></label>
+      <textarea class="input input--textarea" id="message" name="message" rows="4" maxlength="300" aria-describedby="message-counter message-error" placeholder="<%= t('form.messagePlaceholder') %>" data-i18n-placeholder="form.messagePlaceholder"></textarea>
+      <p class="form__counter" id="message-counter" data-counter></p>
+      <p class="form__error" id="message-error" hidden></p>
+    </div>
+    <div class="form__field">
+      <label class="check">
+        <input class="check__input" id="terms" name="terms" type="checkbox" required aria-describedby="terms-error">
+        <span class="check__label" data-i18n="form.terms"><%= t('form.terms') %></span>
+      </label>
+      <p class="form__error" id="terms-error" hidden></p>
     </div>
     <button class="button button--primary" type="submit" data-i18n="btn.confirm"><%= t('btn.confirm') %></button>
+    <p class="form__status" role="status" aria-live="polite" data-form-status hidden></p>
   </form>
 </main>
 <%- include('src/partials/footer') %>
