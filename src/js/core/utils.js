@@ -1,3 +1,1 @@
-export const qs = (sel, el = document) => el.querySelector(sel);
-export const qsa = (sel, el = document) => [...el.querySelectorAll(sel)];
-export const el = (tag, attrs = {}) => Object.assign(document.createElement(tag), attrs);
+export { qs, qsa, setField, cloneTemplate, debounce } from "../utils/dom.js";
