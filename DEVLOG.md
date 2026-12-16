@@ -21,4 +21,6 @@ Keep short weekly notes:
 - Problem: Vite printed the Sass legacy API warning; fixed with `api: "modern-compiler"` in vite.config.js.
 
 ## Week 4
--
+- Lab 4: courses, categories, instructors and reviews now come from json-server via axios (`ItemService`).
+- Added search, filter, sort, pagination with state in the URL hash, a hash router, request cache, loading/error states, form validation and likes with optimistic update.
+- Problem: a 404 for a missing course switched the whole app to offline mode; fixed by falling back only when the server is down.
