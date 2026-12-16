@@ -3,7 +3,7 @@
 <head>
 <%- include('src/partials/head', { title: 'Courses', description: 'All Codeline courses by category.' }) %>
 </head>
-<body class="page page--courses">
+<body class="page page--courses" data-page="courses">
 <%- include('src/partials/header', { active: 'courses' }) %>
 <main class="main" id="main">
   <section class="hero" aria-labelledby="page-title">
@@ -12,24 +12,32 @@
   </section>
 
   <section class="filters u-anim-fade u-delay-1" aria-label="<%= t('courses.filters') %>" data-i18n-aria-label="courses.filters">
-    <form class="filters__search" action="./courses.html" method="get" role="search">
-      <label class="visually-hidden" for="search" data-i18n="courses.search"><%= t('courses.search') %></label>
-      <input class="input" id="search" name="search" type="search" placeholder="<%= t('courses.searchPlaceholder') %>" data-i18n-placeholder="courses.searchPlaceholder">
-      <button class="filters__submit visually-hidden" type="submit" data-i18n="btn.search"><%= t('btn.search') %></button>
-    </form>
-    <ul class="chips" aria-label="<%= t('courses.categories') %>" data-i18n-aria-label="courses.categories">
-      <% categories.forEach(function (c, i) { %>
-      <li class="chips__item"><button class="chip<%= i === 0 ? ' chip--active' : '' %>" type="button" aria-pressed="<%= i === 0 ? 'true' : 'false' %>" data-i18n="cat.<%= c %>"><%= t('cat.' + c) %></button></li>
-      <% }); %>
-    </ul>
+    <div class="filters__row">
+      <form class="filters__search" action="./courses.html" method="get" role="search">
+        <label class="visually-hidden" for="search" data-i18n="courses.search"><%= t('courses.search') %></label>
+        <input class="input" id="search" name="q" type="search" maxlength="60" autocomplete="off" placeholder="<%= t('courses.searchPlaceholder') %>" data-i18n-placeholder="courses.searchPlaceholder">
+        <button class="filters__submit visually-hidden" type="submit" data-i18n="btn.search"><%= t('btn.search') %></button>
+      </form>
+      <div class="filters__sort">
+        <label class="filters__label" for="sort" data-i18n="courses.sort"><%= t('courses.sort') %></label>
+        <select class="input filters__select" id="sort" name="sort">
+          <% sorts.forEach(function (s) { %>
+          <option value="<%= s.value %>" data-i18n="<%= s.key %>"><%= t(s.key) %></option>
+          <% }); %>
+        </select>
+      </div>
+    </div>
+    <ul class="chips" aria-label="<%= t('courses.categories') %>" data-i18n-aria-label="courses.categories" data-categories></ul>
   </section>
 
-  <section class="cards" aria-label="<%= t('courses.list') %>" data-i18n-aria-label="courses.list">
-    <% courses.forEach(function (course) { %>
-    <%- include('src/partials/course-card', { course: course }) %>
-    <% }); %>
+  <section class="catalog" aria-label="<%= t('courses.list') %>" data-i18n-aria-label="courses.list">
+    <p class="catalog__count" data-count aria-live="polite"></p>
+    <%- include('src/partials/status') %>
+    <div class="cards" data-list></div>
+    <nav class="pagination" aria-label="<%= t('pagination.label') %>" data-i18n-aria-label="pagination.label" data-pagination hidden></nav>
   </section>
 </main>
 <%- include('src/partials/footer') %>
+<%- include('src/partials/course-card') %>
 </body>
 </html>

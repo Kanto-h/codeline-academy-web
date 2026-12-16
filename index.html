@@ -3,7 +3,7 @@
 <head>
 <%- include('src/partials/head', { title: 'Online IT courses', description: 'Short online IT courses with practical tasks.' }) %>
 </head>
-<body class="page page--home">
+<body class="page page--home" data-page="home">
 <%- include('src/partials/header', { active: 'home' }) %>
 <main class="main" id="main">
   <section class="hero hero--with-media" aria-labelledby="hero-title">
@@ -17,13 +17,11 @@
 
   <section class="section u-anim-slide u-delay-2" aria-labelledby="popular-title">
     <h2 class="section__title" id="popular-title" data-i18n="home.popular"><%= t('home.popular') %></h2>
-    <div class="cards">
-      <% courses.slice(0, 3).forEach(function (course) { %>
-      <%- include('src/partials/course-card', { course: course }) %>
-      <% }); %>
-    </div>
+    <%- include('src/partials/status') %>
+    <div class="cards" data-popular aria-live="polite"></div>
   </section>
 </main>
 <%- include('src/partials/footer') %>
+<%- include('src/partials/course-card') %>
 </body>
 </html>
