@@ -1,0 +1,44 @@
+@use "../abstracts" as *;
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.status {
+  @include flex(row, flex-start, center, space(3), wrap);
+  @include typography("body");
+
+  &:empty {
+    display: none;
+  }
+
+  &--loading {
+    color: clr("text-muted");
+  }
+
+  &--error {
+    @include card-surface(space(4));
+    color: clr("text");
+    border-left: 4px solid clr("accent");
+  }
+
+  &--empty {
+    @include card-surface(space(4));
+    color: clr("text-muted");
+  }
+
+  &__spinner {
+    width: rem(20px);
+    height: rem(20px);
+    border: 2px solid css-color-mix("background", "accent", 25%);
+    border-top-color: clr("accent");
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  &__retry {
+    align-self: center;
+  }
+}

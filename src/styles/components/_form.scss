@@ -15,6 +15,51 @@
     @include typography("label");
   }
 
+  &__row {
+    @include grid(1, space(4));
+
+    @include respond("tablet") {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+
+  &__error {
+    @include typography("caption");
+    color: clr("accent-hover");
+    font-weight: weight("semibold");
+
+    &::before {
+      content: "! ";
+    }
+  }
+
+  &__counter {
+    @include typography("caption");
+    color: clr("text-muted");
+    text-align: right;
+  }
+
+  &__status {
+    @include typography("body");
+    padding: space(3) space(4);
+    border-radius: rem($radius-sm);
+    background-color: clr("background");
+    @include animate(fade, $duration-base);
+
+    &--success {
+      border-left: 4px solid clr("accent");
+    }
+
+    &--info {
+      border-left: 4px solid clr("text-muted");
+    }
+
+    &--error {
+      border-left: 4px solid clr("accent-hover");
+      font-weight: weight("semibold");
+    }
+  }
+
   .button {
     @include respond-below("tablet") {
       align-self: stretch;

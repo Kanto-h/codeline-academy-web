@@ -1,0 +1,66 @@
+@use "../abstracts" as *;
+
+.like-box {
+  @include flex(row, flex-start, center, space(4), wrap);
+
+  &__rating {
+    @include typography("caption");
+    color: clr("text-muted");
+  }
+
+  &__error {
+    @include typography("caption");
+    flex-basis: 100%;
+    color: clr("accent-hover");
+    @include animate(fade, $duration-base);
+  }
+}
+
+.like {
+  @include typography("button");
+  @include flex(row, center, center, space(2));
+  min-height: rem($control-height);
+  padding-inline: space(4);
+  border: 1px solid clr("accent");
+  border-radius: rem($radius-pill);
+  background-color: clr("background");
+  color: clr("accent");
+  @include transition(background-color, color, transform);
+
+  &:hover {
+    background-color: var(--color-accent-soft);
+  }
+
+  &__icon {
+    @include transition(transform);
+  }
+
+  &__count {
+    @include typography("label");
+    min-width: rem(24px);
+    padding: 0 space(2);
+    border-radius: rem($radius-pill);
+    background-color: var(--color-accent-soft);
+  }
+
+  &--active {
+    background-color: clr("accent");
+    color: clr("background");
+
+    &:hover {
+      background-color: clr("accent-hover");
+    }
+
+    .like__icon {
+      transform: scale(1.2);
+    }
+
+    .like__count {
+      background-color: css-color-mix("accent", "background", 20%);
+    }
+  }
+
+  &[aria-busy="true"] {
+    cursor: progress;
+  }
+}

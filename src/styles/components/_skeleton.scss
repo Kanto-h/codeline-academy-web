@@ -1,0 +1,26 @@
+@use "../abstracts" as *;
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.course-card--skeleton {
+  &::before {
+    content: "";
+    display: block;
+    min-height: rem(360px);
+    border-radius: rem($radius-md);
+    background: linear-gradient(90deg, token("surface") 25%, mix-color("surface", "text-muted", 12%) 50%, token("surface") 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.2s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}

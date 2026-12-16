@@ -14,6 +14,18 @@
     border-color: clr("text");
   }
 
+  &--invalid {
+    border-color: clr("accent-hover");
+    border-width: 2px;
+  }
+
+  &--textarea {
+    height: auto;
+    min-height: rem(112px);
+    padding-block: space(3);
+    resize: vertical;
+  }
+
   &:focus-visible {
     outline: none;
     border-color: clr("accent");

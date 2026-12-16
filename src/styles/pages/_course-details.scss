@@ -9,6 +9,16 @@
     }
   }
 
+  .course__actions {
+    @include flex(column, flex-start, flex-start, space(4));
+
+    @include respond("tablet") {
+      flex-direction: row;
+      align-items: center;
+      gap: space(6);
+    }
+  }
+
   .course__media {
     max-width: rem(720px);
   }

@@ -1,17 +1,15 @@
 @use "../abstracts" as *;
 
 .page--courses {
-  .filters {
+  .filters__search {
     @include respond("desktop") {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
+      flex: 0 1 rem(480px);
     }
+  }
 
-    &__search {
-      @include respond("desktop") {
-        flex: 0 1 rem(480px);
-      }
+  .filters__row {
+    @include respond("desktop") {
+      justify-content: space-between;
     }
   }
 }

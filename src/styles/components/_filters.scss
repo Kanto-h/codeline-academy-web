@@ -3,7 +3,29 @@
 .filters {
   @include flex(column, flex-start, stretch, space(4));
 
+  &__row {
+    @include flex(column, flex-start, stretch, space(3));
+
+    @include respond("tablet") {
+      flex-direction: row;
+      align-items: flex-end;
+    }
+  }
+
   &__search {
     position: relative;
+    flex: 1;
+  }
+
+  &__sort {
+    @include flex(column, flex-start, stretch, space(1));
+
+    @include respond("tablet") {
+      flex: 0 0 rem(240px);
+    }
+  }
+
+  &__label {
+    @include typography("label");
   }
 }

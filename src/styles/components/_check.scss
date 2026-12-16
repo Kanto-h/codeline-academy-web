@@ -1,0 +1,15 @@
+@use "../abstracts" as *;
+
+.check {
+  @include flex(row, flex-start, flex-start, space(3));
+  @include typography("caption");
+  cursor: pointer;
+
+  &__input {
+    flex: none;
+    width: rem(20px);
+    height: rem(20px);
+    margin: 0;
+    accent-color: clr("accent");
+  }
+}
